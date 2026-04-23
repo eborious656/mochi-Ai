@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mochi AI</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="thread-sidebar">
+      <div class="brand-block">
+        <div class="brand-mark">M</div>
+        <div>
+          <p class="eyebrow">Memory-first Companion</p>
+          <h1>Mochi AI</h1>
+          <p id="chatCountLabel" class="muted">Loading chats...</p>
+        </div>
+      </div>
+
+      <div class="sidebar-toolbar">
+        <button id="newChatBtn" class="primary-btn">New Chat</button>
+        <button id="refreshImportBtn" class="soft-btn">Refresh Imports</button>
+      </div>
+
+      <div id="threadList" class="thread-list"></div>
+    </aside>
+
+    <main class="conversation-stage">
+      <header class="conversation-header">
+        <div class="header-copy">
+          <p class="eyebrow">Active conversation</p>
+          <h2 id="threadTitle">Loading...</h2>
+          <p id="activePersonaLine" class="muted"></p>
+          <p id="activePersonaSummary" class="muted subtle"></p>
+        </div>
+
+        <div class="header-chips">
+          <span id="moodChip" class="chip">Mood: steady</span>
+          <span id="stageChip" class="chip">Stage: stranger</span>
+          <button id="libraryBtn" class="chip chip-btn" type="button">Library</button>
+          <span id="modeChip" class="chip muted-chip">Mode: chat</span>
+        </div>
+      </header>
+
+      <div id="healthBanner" class="status-banner hidden"></div>
+
+      <section id="messages" class="messages"></section>
+
+      <form id="chatForm" class="composer">
+        <div id="uploadTray" class="upload-tray"></div>
+
+        <div class="composer-main">
+          <label class="icon-btn attach-btn" for="fileInput" title="Attach files">
+            <span>+</span>
+          </label>
+          <input id="fileInput" type="file" multiple hidden>
+          <div class="mode-toggle" role="tablist" aria-label="Chat mode">
+            <button type="button" id="chatModeBtn" class="mode-btn active">Chat</button>
+            <button type="button" id="visionModeBtn" class="mode-btn">Vision</button>
+          </div>
+          <textarea id="messageInput" rows="1" placeholder="Message Mochi..."></textarea>
+          <button type="submit" class="send-btn">Send</button>
+        </div>
+      </form>
+    </main>
+
+    <aside class="insights-panel">
+      <section class="panel">
+        <p class="eyebrow">Relationship state</p>
+        <div id="stateBox" class="state-box"></div>
+      </section>
+
+      <section class="panel">
+        <p class="eyebrow">Memory layers</p>
+        <div id="layersBox" class="layers-box"></div>
+      </section>
+    </aside>
+  </div>
+
+  <button id="personaToggleBtn" class="floating-persona-btn" type="button">Personas</button>
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+
+  <aside id="personaDrawer" class="persona-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <p class="eyebrow">Select a persona</p>
+        <h3>Start a new chat</h3>
+      </div>
+      <button id="closeDrawerBtn" class="soft-btn" type="button">Close</button>
+    </div>
+
+    <div class="drawer-toolbar">
+      <button id="openBuilderBtn" class="primary-btn" type="button">Custom Persona</button>
+    </div>
+
+    <div id="personaList" class="persona-list"></div>
+  </aside>
+
+  <dialog id="builderDialog" class="builder-dialog">
+    <form id="builderForm" class="builder-form" method="dialog">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Persona Builder</p>
+          <h3>Create Custom Persona</h3>
+        </div>
+        <button type="button" id="closeBuilderBtn" class="soft-btn">Close</button>
+      </div>
+
+      <label>Name<input name="name" required></label>
+      <label>Full Name<input name="full_name"></label>
+      <label>Nickname<input name="nickname"></label>
+      <label>Age<input name="age" type="number" value="21"></label>
+      <label>Role<input name="role" value="companion"></label>
+      <label>Summary<textarea name="summary" rows="2"></textarea></label>
+      <label>Backstory<textarea name="backstory" rows="4"></textarea></label>
+      <label>Tone<textarea name="tone" rows="2"></textarea></label>
+      <label>Style Traits (comma separated)<input name="style_traits"></label>
+      <label>Hobbies (comma separated)<input name="hobbies"></label>
+      <label>Quirks (comma separated)<input name="quirks"></label>
+      <label>Inner World<textarea name="inner_world" rows="3"></textarea></label>
+      <label>Opening Line<textarea name="opening_line" rows="2"></textarea></label>
+      <label>System Rules (comma separated)<input name="system_rules"></label>
+      <label>Theme Color<input name="visual_theme" value="#f07f5a"></label>
+      <button type="submit" class="primary-btn">Create Persona</button>
+    </form>
+  </dialog>
+
+  <dialog id="libraryDialog" class="library-dialog">
+    <div class="library-shell">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Chapter vault</p>
+          <h3>Library & Search</h3>
+        </div>
+        <button type="button" id="closeLibraryBtn" class="soft-btn">Close</button>
+      </div>
+
+      <div class="library-toolbar">
+        <input id="librarySearchInput" type="text" placeholder="Search archived chapters...">
+        <button id="librarySearchBtn" type="button" class="soft-btn">Search</button>
+        <button id="libraryClearBtn" type="button" class="soft-btn">Clear</button>
+      </div>
+
+      <div class="library-body">
+        <div id="libraryList" class="library-list"></div>
+        <div id="libraryDetail" class="library-detail"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
